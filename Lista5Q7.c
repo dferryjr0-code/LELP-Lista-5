@@ -13,11 +13,6 @@ Na opção 3: sair do programa.
 */
 #include <stdio.h>
 
-int opcao;
-float nota1, nota2, nota3;
-float peso1, peso2, peso3;
-float media;
-
 void exibirMenu()
 {
     printf("\n===== MENU DE OPCOES =====\n");
@@ -26,71 +21,102 @@ void exibirMenu()
     printf("3. Sair\n");
 }
 
-void entradaOpcao()
+int entradaOpcao()
 {
+    int opcao;
+
     printf("\nEscolha uma opcao: ");
     scanf("%i", &opcao);
+
+    return opcao;
 }
 
-void entradaMediaAritmetica()
+float entradaNota()
 {
-    printf("Digite a primeira nota: ");
-    scanf("%f", &nota1);
+    float nota;
 
-    printf("Digite a segunda nota: ");
-    scanf("%f", &nota2);
+    printf("Digite uma nota: ");
+    scanf("%f", &nota);
+
+    return nota;
 }
 
-void entradaMediaPonderada()
+float entradaPeso()
 {
-    printf("Digite a primeira nota: ");
-    scanf("%f", &nota1);
+    float peso;
 
-    printf("Digite o peso da primeira nota: ");
-    scanf("%f", &peso1);
+    printf("Digite o peso da nota: ");
+    scanf("%f", &peso);
 
-    printf("Digite a segunda nota: ");
-    scanf("%f", &nota2);
-
-    printf("Digite o peso da segunda nota: ");
-    scanf("%f", &peso2);
-
-    printf("Digite a terceira nota: ");
-    scanf("%f", &nota3);
-
-    printf("Digite o peso da terceira nota: ");
-    scanf("%f", &peso3);
+    return peso;
 }
 
-void calcularMediaAritmetica()
+float calcularMediaAritmetica(float nota1, float nota2)
 {
-    media = (nota1 + nota2) / 2;
+    return (nota1 + nota2) / 2;
 }
 
-void calcularMediaPonderada()
+float calcularMediaPonderada(float nota1, float nota2, float nota3, float peso1, float peso2, float peso3)
 {
-    media = (nota1 * peso1 + nota2 * peso2 + nota3 * peso3) / (peso1 + peso2 + peso3);
+    return (nota1 * peso1 + nota2 * peso2 + nota3 * peso3) / (peso1 + peso2 + peso3);
 }
 
-void exibirResultado()
+void exibirResultado(float media)
 {
     printf("\nMedia calculada: %.2f\n", media);
 }
 
-void executarOpcao()
+void executarMediaAritmetica()
+{
+    float nota1, nota2, media;
+
+    nota1 = entradaNota();
+    nota2 = entradaNota();
+
+    media = calcularMediaAritmetica(nota1, nota2);
+
+    exibirResultado(media);
+}
+
+void executarMediaPonderada()
+{
+    float nota1, nota2, nota3;
+    float peso1, peso2, peso3;
+    float media;
+
+    printf("\nPrimeira nota:\n");
+    nota1 = entradaNota();
+    peso1 = entradaPeso();
+
+    printf("\nSegunda nota:\n");
+    nota2 = entradaNota();
+    peso2 = entradaPeso();
+
+    printf("\nTerceira nota:\n");
+    nota3 = entradaNota();
+    peso3 = entradaPeso();
+
+    if (peso1 + peso2 + peso3 > 0)
+    {
+        media = calcularMediaPonderada(nota1, nota2, nota3, peso1, peso2, peso3);
+        exibirResultado(media);
+    }
+    else
+    {
+        printf("\nA soma dos pesos deve ser diferente de zero.\n");
+    }
+}
+
+void executarOpcao(int opcao)
 {
     switch (opcao)
     {
         case 1:
-            entradaMediaAritmetica();
-            calcularMediaAritmetica();
-            exibirResultado();
+            executarMediaAritmetica();
             break;
 
         case 2:
-            entradaMediaPonderada();
-            calcularMediaPonderada();
-            exibirResultado();
+            executarMediaPonderada();
             break;
 
         case 3:
@@ -104,11 +130,13 @@ void executarOpcao()
 
 int main()
 {
+    int opcao;
+
     do
     {
         exibirMenu();
-        entradaOpcao();
-        executarOpcao();
+        opcao = entradaOpcao();
+        executarOpcao(opcao);
 
     } while (opcao != 3);
 

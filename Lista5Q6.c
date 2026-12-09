@@ -5,24 +5,49 @@ MDC (máximo divisor comum) e o MMC (mínimo múltiplo comum) desses números.
 */
 #include <stdio.h>
 
-int x, y;
-int mdc, mmc;
-
-void entrada()
+int entradaX()
 {
-    printf("Digite o primeiro numero: ");
-    scanf("%i", &x);
+    int x;
 
-    printf("Digite o segundo numero: ");
-    scanf("%i", &y);
+    do
+    {
+        printf("Digite o primeiro numero positivo: ");
+        scanf("%i", &x);
+
+        if (x <= 0)
+        {
+            printf("O numero deve ser positivo!\n");
+        }
+
+    } while (x <= 0);
+
+    return x;
 }
 
-void calcularMDC()
+int entradaY()
 {
-    int a, b, resto;
+    int y;
 
-    a = x;
-    b = y;
+    do
+    {
+        printf("Digite o segundo numero positivo: ");
+        scanf("%i", &y);
+
+        if (y <= 0)
+        {
+            printf("O numero deve ser positivo!\n");
+        }
+
+    } while (y <= 0);
+
+    return y;
+}
+
+int calcularMDC(int x, int y)
+{
+    int a = x;
+    int b = y;
+    int resto;
 
     while (b != 0)
     {
@@ -31,26 +56,33 @@ void calcularMDC()
         b = resto;
     }
 
-    mdc = a;
+    return a;
 }
 
-void calcularMMC()
+int calcularMMC(int x, int y, int mdc)
 {
-    mmc = (x / mdc) * y;
+    return (x / mdc) * y;
 }
 
-void exibirResultado()
+void exibirResultado(int mdc, int mmc)
 {
-    printf("MDC: %i\n", mdc);
+    printf("\nMDC: %i\n", mdc);
     printf("MMC: %i\n", mmc);
 }
 
 int main()
 {
-    entrada();
-    calcularMDC();
-    calcularMMC();
-    exibirResultado();
+    int x, y;
+    int mdc, mmc;
+
+    x = entradaX();
+    y = entradaY();
+
+    mdc = calcularMDC(x, y);
+
+    mmc = calcularMMC(x, y, mdc);
+
+    exibirResultado(mdc, mmc);
 
     return 0;
 }

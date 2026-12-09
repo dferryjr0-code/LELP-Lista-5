@@ -5,30 +5,32 @@ palíndromo.
 */
 #include <stdio.h>
 
-int numero, original;
-int palindromo, invertido;
-
-void entrada()
+int entrada()
 {
+    int numero;
+
     printf("Digite um numero inteiro: ");
     scanf("%i", &numero);
+
+    return numero;
 }
 
-void inicializar()
+int inicializar(int numero)
 {
-    original = numero;
-    invertido = 0;
-    palindromo = 0;
+    return numero;
 }
 
-void inverterNumero()
+int inverterNumero(int numero)
 {
     int auxiliar, resto;
+    int invertido = 0;
 
     auxiliar = numero;
 
     if (auxiliar < 0)
-        return;
+    {
+        auxiliar = auxiliar * -1;
+    }
 
     while (auxiliar > 0)
     {
@@ -36,29 +38,42 @@ void inverterNumero()
         invertido = invertido * 10 + resto;
         auxiliar = auxiliar / 10;
     }
+
+    if (numero < 0)
+    {
+        invertido = invertido * -1;
+    }
+
+    return invertido;
 }
 
-void verificarPalindromo()
+int verificarPalindromo(int original, int invertido)
 {
-    if (numero >= 0 && original == invertido)
-        palindromo = 1;
+    return (original == invertido);
 }
 
-void exibirResultado()
+void exibirResultado(int numero, int palindromo)
 {
     if (palindromo == 1)
-        printf("%i e palindromo.\n", original);
+    {
+        printf("%i e palindromo.\n", numero);
+    }
     else
-        printf("%i nao e palindromo.\n", original);
+    {
+        printf("%i nao e palindromo.\n", numero);
+    }
 }
 
 int main()
 {
-    entrada();
-    inicializar();
-    inverterNumero();
-    verificarPalindromo();
-    exibirResultado();
+    int numero, original;
+    int invertido, palindromo;
+
+    numero = entrada();
+    original = inicializar(numero);
+    invertido = inverterNumero(numero);
+    palindromo = verificarPalindromo(original, invertido);
+    exibirResultado(original, palindromo);
 
     return 0;
 }

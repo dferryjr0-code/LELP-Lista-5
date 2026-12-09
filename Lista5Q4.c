@@ -7,77 +7,102 @@ do operador de multiplicação.
 */
 #include <stdio.h>
 
-int x, y, resultado;
-int operacao;
-
-void entrada()
+int entradaX()
 {
+    int x;
+
     printf("Digite o valor de x: ");
     scanf("%i", &x);
 
+    return x;
+}
+
+int entradaY()
+{
+    int y;
+
     printf("Digite o valor de y: ");
     scanf("%i", &y);
+
+    return y;
 }
 
-void identificarOperacao()
+int identificarOperacao(int x, int y)
 {
     if (x >= y)
-        operacao = 1;
+        return 1;
     else
-        operacao = 2;
+        return 2;
 }
 
-void inicializar()
+int inicializar()
 {
-    resultado = 0;
+    return 0;
 }
 
-void calcularDivisao()
+int calcularDivisao(int x, int y)
 {
-    int resto;
-
-    resto = x;
+    int resultado = inicializar();
+    int resto = x;
 
     while (resto >= y)
     {
         resto = resto - y;
         resultado++;
     }
+
+    return resultado;
 }
 
-void calcularMultiplicacao()
+int calcularMultiplicacao(int x, int y)
 {
+    int resultado = inicializar();
     int i;
 
     for (i = 1; i <= y; i++)
     {
         resultado = resultado + x;
     }
+
+    return resultado;
 }
 
-void executarOperacao()
+int executarOperacao(int x, int y, int operacao)
 {
     if (operacao == 1)
-        calcularDivisao();
+    {
+        return calcularDivisao(x, y);
+    }
     else
-        calcularMultiplicacao();
+    {
+        return calcularMultiplicacao(x, y);
+    }
 }
 
-void exibirResultado()
+void exibirResultado(int resultado, int operacao)
 {
     if (operacao == 1)
-        printf("Divisao inteira: %i\n", resultado);
+    {
+        printf("\nDivisao inteira: %i\n", resultado);
+    }
     else
-        printf("Multiplicacao: %i\n", resultado);
+    {
+        printf("\nMultiplicacao: %i\n", resultado);
+    }
 }
 
 int main()
 {
-    entrada();
-    identificarOperacao();
-    inicializar();
-    executarOperacao();
-    exibirResultado();
+    int x, y;
+    int operacao;
+    int resultado;
+
+    x = entradaX();
+    y = entradaY();
+
+    operacao = identificarOperacao(x, y);
+    resultado = executarOperacao(x, y, operacao);
+    exibirResultado(resultado, operacao);
 
     return 0;
 }

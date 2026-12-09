@@ -6,31 +6,33 @@ encerrada mediante questionamento ao usuário.
 */
 #include <stdio.h>
 
-int numero, quantidade;
-int fibonacci;
-char continuar;
-
-void inicializar()
+int inicializar()
 {
-    quantidade = 0;
+    return 0;
 }
 
-void entrada()
+int entrada()
 {
+    int numero;
+
     printf("\nDigite um numero positivo: ");
     scanf("%i", &numero);
+
+    return numero;
 }
 
-void verificarFibonacci()
+int verificarFibonacci(int numero)
 {
     int a = 0, b = 1, proximo;
 
-    fibonacci = 0;
+    if (numero <= 0)
+    {
+        return 0;
+    }
 
     if (numero == 1)
     {
-        fibonacci = 1;
-        return;
+        return 1;
     }
 
     while (b < numero)
@@ -40,44 +42,58 @@ void verificarFibonacci()
         b = proximo;
     }
 
-    if (b == numero)
-        fibonacci = 1;
+    return (b == numero);
 }
 
-void contabilizarFibonacci()
+int contabilizarFibonacci(int quantidade, int fibonacci)
 {
     if (fibonacci == 1)
+    {
         quantidade++;
+    }
+
+    return quantidade;
 }
 
-void perguntarContinuacao()
+char perguntarContinuacao()
 {
+    char continuar;
+
     printf("Deseja informar outro numero? (S/N): ");
-    scanf(" %s", &continuar);
+    scanf(" %c", &continuar);
+
+    return continuar;
 }
 
-void executarEntradas()
+int executarEntradas()
 {
+    int numero;
+    int fibonacci;
+    int quantidade = inicializar();
+    char continuar;
+
     do
     {
-        entrada();
-        verificarFibonacci();
-        contabilizarFibonacci();
-        perguntarContinuacao();
-
+        numero = entrada();
+        fibonacci = verificarFibonacci(numero);
+        quantidade = contabilizarFibonacci(quantidade, fibonacci);
+        continuar = perguntarContinuacao();
     } while (continuar == 'S' || continuar == 's');
+
+    return quantidade;
 }
 
-void exibirResultado()
+void exibirResultado(int quantidade)
 {
     printf("\nQuantidade de numeros de Fibonacci: %i\n", quantidade);
 }
 
 int main()
 {
-    inicializar();
-    executarEntradas();
-    exibirResultado();
+    int quantidade;
+
+    quantidade = executarEntradas();
+    exibirResultado(quantidade);
 
     return 0;
 }

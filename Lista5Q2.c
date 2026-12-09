@@ -6,52 +6,66 @@ potência deve ser calculada através de multiplicações.
 */
 #include <stdio.h>
 
-int x, y;
-int potencia;
-
-void entrada()
+int entradaBase()
 {
+    int x;
+
     printf("Digite a base: ");
     scanf("%i", &x);
 
+    return x;
+}
+
+int entradaExpoente()
+{
+    int y;
+
     printf("Digite o expoente: ");
     scanf("%i", &y);
+
+    return y;
 }
 
-void inicializar()
+int inicializar()
 {
-    potencia = 1;
+    return 1;
 }
 
-void calcularPotencia()
+int calcularPotencia(int x, int y)
 {
+    int potencia = inicializar();
     int i;
 
     for (i = 1; i <= y; i++)
     {
         potencia = potencia * x;
     }
+
+    return potencia;
 }
 
-void identificarResultado()
+void identificarResultado(int x, int y)
 {
     printf("\nBase: %i", x);
     printf("\nExpoente: %i", y);
 }
 
-void exibirResultado()
+void exibirResultado(int potencia)
 {
     printf("\nPotencia: %i\n", potencia);
 }
 
 int main()
 {
-    entrada();
-    inicializar();
-    calcularPotencia();
-    identificarResultado();
-    exibirResultado();
+    int x, y;
+    int potencia;
+
+    x = entradaBase();
+    y = entradaExpoente();
+
+    potencia = calcularPotencia(x, y);
+    identificarResultado(x, y);
+    exibirResultado(potencia);
 
     return 0;
 }
-
